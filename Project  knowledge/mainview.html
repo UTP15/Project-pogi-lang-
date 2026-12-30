@@ -1,0 +1,58 @@
+LAYOUT = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John's Reading Room</title>
+<link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css" />
+<script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+<style>
+:root { color-scheme: light dark; --bg:#eef2ef; --card:#fff; --ink:#17241f; --accent:#1f6b52; --on:#fff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#121a17; --card:#1c2723; --ink:#e3ece7; --accent:#7fcfae; --on:#0d1512; } }
+body { max-width:42rem; margin:auto; padding:1rem; background:var(--bg); color:var(--ink);
+       font-family:Georgia, serif; line-height:1.6; }
+a { color:var(--accent); }
+.book { background:var(--card); border-left:.5rem solid var(--accent); padding:.6rem 1rem; margin:.6rem 0; }
+input, textarea, button { font:inherit; padding:.5rem; box-sizing:border-box; }
+input:not([type=file]), textarea { width:100%; margin-bottom:.6rem; }
+button { background:var(--accent); color:var(--on); border:0; cursor:pointer; }
+.text { white-space:pre-wrap; background:var(--card); padding:1.2rem; font-size:1.1rem; }
+nav { display:flex; justify-content:space-between; gap:1rem; }
+</style></head><body>
+<h1><a href="/">John's Reading Room</a></h1>
+</body></html>"""
+
+
+<form method="get"><input name="q" value="{{ q }}" placeholder="Search by title or author, then press Enter"></form>
+
+  <div class="book"><a href="{{ url_for('read', book_id=b.id) }}"><b>{{ b.title }}</b></a><br>{{ b.author }}</div>
+
+  <p>No books found. Add one below.</p>
+
+<h2>Add a book</h2>
+<p role="alert"><b>{{ error }}</b></p>{
+<form method="post" action="{{ url_for('add') }}" enctype="multipart/form-data">
+  <input name="title" placeholder="Title" required>
+  <input name="author" placeholder="Author">
+  <p>Upload a .txt or .pdf file: <input type="file" name="file" accept=".txt,.pdf"></p>
+  <textarea name="text" rows="6" placeholder="Or type or paste the book here"></textarea>
+  <button>Add book</button>
+</form>
+
+
+
+<h2>{{ book.title }}</h2><p>{{ book.author }}</p>
+
+  <p><a href="{{ url_for('pdf', book_id=book.id) }}">Open the PDF</a></p>
+
+  <div class="text">{{ content }}</div>
+  <nav>
+    <span>{% if page > 1 %}<a href="?page={{ page - 1 }}">Previous</a>{% endif %}</span>
+    <span>Page {{ page }} of {{ total }}</span>
+    <span>{% if page < total %}<a href="?page={{ page + 1 }}">Next</a>{% endif %}</span>
+  </nav>
+{% endif %}
+<details><summary>Remove this book</summary>
+  <form method="post" action="{{ url_for('delete', book_id=book.id) }}"><button>Delete permanently</button></form>
+</details>
+{% endblock %}
+<py-script src="main.py"></py-script>
